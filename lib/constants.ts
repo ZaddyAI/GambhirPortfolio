@@ -1,9 +1,17 @@
 import { googlePlayAccountPost, releaseFlutterAppPost, smsParsingPost } from "./blog-constants";
+import { firstMediaImage, mediaImageAt } from "./media";
 import type { BlogBlock, BlogPost, NavItem, Project } from "./types";
 
 /** Content shapes are re-exported so every component imports the type and the
  *  data from the same module — one source of truth. */
-export type { BlogBlock, BlogPost, NavItem, Project } from "./types";
+export type {
+  BlogBlock,
+  BlogPost,
+  MediaKind,
+  NavItem,
+  Project,
+  ProjectMediaItem,
+} from "./types";
 
 /* ═══════════════════════════════════════════════════════════════════════════
    FACTS — every repeated value is defined ONCE here.
@@ -161,7 +169,13 @@ export const hero = {
        year: 2026,                  required
        madeAt: "Personal Project",  required
        tools: ["Flutter"],          optional
-       images: ["/images/projects/my-app/home.png"],   optional — screenshots for the gallery
+       images: [                    optional — gallery: image paths and/or media objects
+         "/images/projects/my-app/home.png",
+         { src: "/media/demo.mp4", poster: "/media/demo.jpg", title: "Demo reel" },
+         { src: "/media/voice.mp3", title: "Voice note", meta: "Podcast" },
+       ],                            optional fields per media object:
+                                     type ("image" | "video" | "audio"), poster,
+                                     srtSrc, caption, meta, title, alt
        media: { image, alt, metric, metricLabel },  optional — panel/card image + stat
        githubLink / externalLink / playstoreLink,   optional — buttons render
        details: ["…"],              optional — the numbered documentation
@@ -346,7 +360,7 @@ export const projectMedia: Record<
   projects.map((project) => [
     project.slug,
     {
-      image: project.media?.image ?? project.images?.[0] ?? "",
+      image: project.media?.image ?? firstMediaImage(project.images) ?? "",
       alt: project.media?.alt ?? `${project.title} preview`,
       metric: project.media?.metric ?? "",
       metricLabel: project.media?.metricLabel ?? "",
@@ -475,7 +489,7 @@ export const features = [
       "Type-aware React date picker",
       "Object-oriented NepaliDate class",
     ],
-    image: calendarKit?.images?.[1] ?? "/images/projects/nepali-calendar-kit/calendar.png",
+    image: mediaImageAt(calendarKit?.images, 1) ?? "/images/projects/nepali-calendar-kit/calendar.png",
     alt: "Cascading code on a dark monitor",
     layout: "split" as const,
     tone: "light" as const,

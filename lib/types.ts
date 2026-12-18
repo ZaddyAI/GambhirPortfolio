@@ -21,6 +21,32 @@ export interface ProjectMedia {
     metricLabel?: string
 }
 
+/** The three media kinds the gallery viewer can render. */
+export type MediaKind = "image" | "video" | "audio"
+
+/** One gallery entry. A bare string is treated as an image path; the object
+ *  form adds playback metadata (poster, subtitles, audio label, …).
+ *
+ *  A project's `images` array accepts either shape, so adding a clip is just:
+ *  `{ src: "/media/demo.mp4", poster: "/media/demo.jpg" }`. */
+export interface ProjectMediaItem {
+    src: string
+    /** Explicit kind — inferred from the file extension when omitted. */
+    type?: MediaKind
+    /** Toolbar label. Falls back to a title built from the filename. */
+    title?: string
+    /** Accessible description. Falls back to `title`. */
+    alt?: string
+    /** Video poster frame / thumbnail. */
+    poster?: string
+    /** WebVTT/SRT subtitle track for video or audio. */
+    srtSrc?: string
+    /** Static caption shown when no `srtSrc` is supplied. */
+    caption?: string
+    /** Small metadata line (artist, duration, "Live demo", …). */
+    meta?: string
+}
+
 export interface Project {
     title: string
     /** URL segment for `/project-archive/<slug>` — must be unique. */
@@ -34,7 +60,10 @@ export interface Project {
     featured?: boolean
     /** Optional card imagery + headline stat for homepage/blog cards. */
     media?: ProjectMedia
-    images?: string[]
+    /** Gallery entries, in browsing order. Each entry is either an image
+     *  path or a full media object (video/audio/image) with its own poster,
+     *  subtitles and metadata. */
+    images?: (string | ProjectMediaItem)[]
     githubLink?: string
     externalLink?: string
     playstoreLink?: string

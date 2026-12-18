@@ -17,6 +17,7 @@ import {
   site,
   type Project,
 } from "@/lib/constants";
+import { firstMediaImage } from "@/lib/media";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -32,6 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!project) return { title: "Not found" };
 
   const canonical = `${archive.href}/${project.slug}`;
+  const cover = firstMediaImage(project.images);
   return {
     title: project.title,
     description: project.description,
@@ -41,8 +43,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: `${project.title} — ${site.name}`,
       description: project.description,
       url: canonical,
-      images: project.images?.length
-        ? [{ url: project.images[0], alt: `${project.title} interface` }]
+      images: cover
+        ? [{ url: cover, alt: `${project.title} interface` }]
         : undefined,
     },
   };

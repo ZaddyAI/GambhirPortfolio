@@ -10,6 +10,7 @@ import {
   workSection,
   type Project,
 } from "@/lib/constants";
+import { firstMediaImage } from "@/lib/media";
 
 const PANEL_SIZES = "(max-width: 1024px) 100vw, 92vw";
 
@@ -64,7 +65,7 @@ function ProjectPanel({ project, index }: { project: Project; index: number }) {
   /** The panel artwork: the project's own `media.image` when set (the same
    *  image the blog card uses), otherwise its first screenshot. */
   const panelMedia = projectMedia[project.slug];
-  const cover = panelMedia?.image || project.images?.[0];
+  const cover = panelMedia?.image || firstMediaImage(project.images);
   const coverAlt = panelMedia?.image
     ? panelMedia.alt
     : `${project.title} — interface`;

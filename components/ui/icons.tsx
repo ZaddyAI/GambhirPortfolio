@@ -278,6 +278,71 @@ export function IconExpand(p: IconProps) {
   );
 }
 
+/* ─── Media playback ─────────────────────────────────────────────────────── */
+
+export function IconPlay(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <path d="M7 4.5v15l12-7.5-12-7.5Z" />
+    </Svg>
+  );
+}
+
+export function IconPause(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <path d="M8 4v16M16 4v16" />
+    </Svg>
+  );
+}
+
+export function IconVolume(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <path d="M4 9v6h4l5 4V5L8 9H4Z" />
+      <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" />
+    </Svg>
+  );
+}
+
+export function IconVolumeMuted(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <path d="M4 9v6h4l5 4V5L8 9H4Z" />
+      <path d="m17 9 5 6M22 9l-5 6" />
+    </Svg>
+  );
+}
+
+/** Closed captions / subtitle track toggle. */
+export function IconCaptions(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <rect x="2.5" y="5" width="19" height="14" />
+      <path d="M7 10.5a2 2 0 0 1 3.5-1.2M14 10.5a2 2 0 0 1 3.5-1.2M7 13.5a2 2 0 0 1 3.5 1.2M14 13.5a2 2 0 0 1 3.5 1.2" />
+    </Svg>
+  );
+}
+
+export function IconFullscreen(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+    </Svg>
+  );
+}
+
+/** Audio track glyph for the audio card. */
+export function IconMusic(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <path d="M9 18V5l11-2v13" />
+      <circle cx="6" cy="18" r="3" />
+      <circle cx="17" cy="16" r="3" />
+    </Svg>
+  );
+}
+
 /* ─── Status glyphs (toast channels) ───────────────────────────────────────── */
 
 /** Acknowledged / success. */
@@ -388,6 +453,13 @@ export const ICONS = {
   code: IconCode,
   download: IconDownload,
   expand: IconExpand,
+  play: IconPlay,
+  pause: IconPause,
+  volume: IconVolume,
+  volumeMuted: IconVolumeMuted,
+  captions: IconCaptions,
+  fullscreen: IconFullscreen,
+  music: IconMusic,
 } as const;
 
 export type IconName = keyof typeof ICONS;

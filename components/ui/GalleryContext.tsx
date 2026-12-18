@@ -8,23 +8,21 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import GalleryLightbox, { type LightboxImage } from "./GalleryLightbox";
+import MediaViewer from "./MediaViewer";
+import {
+  normalizeGallery,
+  titleFromPath,
+  type MediaEntry,
+} from "@/lib/media";
 
 /** `"/images/projects/streamly/tv.png"` → `"Tv"` — the label shown in the toolbar. */
 export function shotTitle(path: string, fallback: string) {
-  const file = path.split("/").pop() ?? "";
-  const stem = file.replace(/\.[a-z0-9]+$/i, "");
-  if (!stem) return fallback;
-  return stem
-    .split(/[-_]+/)
-    .filter(Boolean)
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(" ");
+  return titleFromPath(path, fallback);
 }
 
 type GalleryValue = {
-  /** Ordered, de-duplicated paths — every trigger resolves its index here. */
-  images: string[];
+  /** Ordered, de-duplicated entries — every trigger resolves its index here. */
+  images: MediaEntry[];
   /** Opens the viewer on the given index. */
   show: (index: number) => void;
 };
@@ -32,11 +30,12 @@ type GalleryValue = {
 const GalleryContext = createContext<GalleryValue | null>(null);
 
 /**
- * Opens the shared full-screen viewer for a project's imagery.
+ * Opens the shared full-screen viewer for a project's media.
  *
- * Every picture on the page (cover, gallery grid, shots embedded in the
- * documentation) resolves its position through this one list, so clicking any
- * of them lands on the same browsing session rather than a separate stack.
+ * Every picture, clip or track on the page (cover, gallery grid, media
+ * embedded in the documentation) resolves its position through this one
+ * list, so clicking any of them lands on the same browsing session rather
+ * than a separate stack.
  */
 export function useGallery() {
   const value = useContext(GalleryContext);
@@ -47,8 +46,8 @@ export function useGallery() {
 }
 
 type ProviderProps = {
-  /** Ordered, de-duplicated absolute paths, cover first. */
-  images: string[];
+  /** Ordered, de-duplicated entries, cover first. */
+  images: MediaEntry[];
   /** Used to build alt text and fallback toolbar titles. */
   projectTitle: string;
   /** Shown as the clickable breadcrumb inside the toolbar. */
@@ -69,13 +68,8 @@ export default function GalleryProvider({
   const [open, setOpen] = useState(false);
   const [index, setIndex] = useState(0);
 
-  const lightboxImages = useMemo<LightboxImage[]>(
-    () =>
-      images.map((src, i) => ({
-        src,
-        alt: `${projectTitle} screen ${i + 1}`,
-        title: shotTitle(src, `${projectTitle} ${i + 1}`),
-      })),
+  const lightboxImages = useMemo(
+    () => normalizeGallery(images, projectTitle),
     [images, projectTitle],
   );
 
@@ -102,12 +96,12 @@ export default function GalleryProvider({
   return (
     <GalleryContext.Provider value={value}>
       {children}
-      <GalleryLightbox
-        images={lightboxImages}
-        category={category}
-        projectTitle={projectTitle}
+      <MediaViewer
+        items={lightboxImages}
         open={open}
         index={index}
+        projectTitle={projectTitle}
+        category={category}
         onClose={close}
         onIndexChange={setIndex}
         onCategoryClick={handleCategory}

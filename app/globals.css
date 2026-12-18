@@ -618,6 +618,23 @@
   }
 }
 
+/* Back-to-top button border doubles as the scroll-progress indicator.
+   `--top-progress` is an angle (0–360deg) set inline from scroll position. */
+.top-progress-border {
+  background: conic-gradient(
+    from -90deg,
+    var(--color-ice) 0deg,
+    var(--color-ice) var(--top-progress, 0deg),
+    var(--color-line-strong) var(--top-progress, 0deg),
+    var(--color-line-strong) 360deg
+  );
+}
+
+.group:hover .top-progress-border,
+.top-progress-border:focus-visible {
+  background: var(--color-stark);
+}
+
 /* Toast chips rise into place from below the viewport edge. */
 @keyframes toast-in {
   from {
@@ -833,6 +850,75 @@
       transparent 8px 12px);
 }
 
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   MEDIA VIEWER RANGES — seek bar + vertical volume slider
+   The themed fill is driven by `--media-progress` (set inline from React).
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.media-range {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  height: 4px;
+  width: 100%;
+  min-width: 0;
+  border-radius: 9999px;
+  background: linear-gradient(
+    to right,
+    var(--color-ice) 0%,
+    var(--color-ice) var(--media-progress, 0%),
+    var(--color-line) var(--media-progress, 0%),
+    var(--color-line) 100%
+  );
+  outline-offset: 6px;
+}
+
+.media-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: var(--color-stark);
+  border: 2px solid var(--color-ice);
+  cursor: pointer;
+  transition: transform 120ms ease;
+}
+
+.media-range:hover::-webkit-slider-thumb,
+.media-range:focus-visible::-webkit-slider-thumb {
+  transform: scale(1.15);
+}
+
+.media-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: var(--color-stark);
+  border: 2px solid var(--color-ice);
+  cursor: pointer;
+}
+
+.media-range::-moz-range-track {
+  background: transparent;
+}
+
+/* The volume popover's slider runs bottom-to-top. `writing-mode` lets the
+   browser rotate its own control box so drag math stays native. */
+.media-range-vertical {
+  width: 4px;
+  height: 80px;
+  writing-mode: vertical-lr;
+  direction: rtl;
+  background: linear-gradient(
+    to top,
+    var(--color-ice) 0%,
+    var(--color-ice) var(--media-progress, 0%),
+    var(--color-line) var(--media-progress, 0%),
+    var(--color-line) 100%
+  );
+}
 
 /* ═══════════════════════════════════════════════════════════════════════════
    REDUCED MOTION — kill every entrance, keep every layout intact

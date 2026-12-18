@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/ui/Reveal";
 import { archive, projectCategory, projects, site } from "@/lib/constants";
+import { firstMediaImage } from "@/lib/media";
 
 const ROW_SIZES = "(max-width: 768px) 40vw, 24vw";
 
@@ -93,7 +94,7 @@ export default function ArchiveIndexPage() {
 
             <ol>
               {group.rows.map(({ project, number }, index) => {
-                const [cover] = project.images ?? [];
+                const cover = firstMediaImage(project.images);
                 const category = projectCategory[project.slug] ?? "Project";
                 const detailHref = `${archive.href}/${project.slug}`;
 
