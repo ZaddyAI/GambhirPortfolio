@@ -318,8 +318,8 @@ export function IconVolumeMuted(p: IconProps) {
 export function IconCaptions(p: IconProps) {
   return (
     <Svg {...p}>
-      <rect x="2.5" y="5" width="19" height="14" />
-      <path d="M7 10.5a2 2 0 0 1 3.5-1.2M14 10.5a2 2 0 0 1 3.5-1.2M7 13.5a2 2 0 0 1 3.5 1.2M14 13.5a2 2 0 0 1 3.5 1.2" />
+      <rect x="2.5" y="5" width="19" height="14" rx="2" />
+      <path d="M10.2 9.8a2.3 2.3 0 1 0 0 4.4M17.2 9.8a2.3 2.3 0 1 0 0 4.4" />
     </Svg>
   );
 }

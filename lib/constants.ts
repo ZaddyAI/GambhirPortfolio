@@ -261,6 +261,11 @@ export const projects: Project[] = [
       metricLabel: "Monthly visitors",
     },
     images: [
+      // {
+      //   src: "/media/test.mp4",
+      //   title: "Test",
+      //   srtSrc: "/subtitles/caption.srt",
+      // },
       "/images/projects/streamly/homepage.png",
       "/images/projects/streamly/movies.png",
       "/images/projects/streamly/details.png",
