@@ -93,12 +93,14 @@ Cloud & Ops  │ Firebase Cloud Messaging (FCM), eSewa SDK, Git, GitHub Actions,
 - Averages **4–6 downloads per week** from developers building Nepali-language web applications.
 
 ### 3. [Streamly](https://movies.gambhirpoudel.com.np/) — Ad-Free Media Discovery Platform
-> **Web App** • `Next.js`, `TMDB API`, `Tailwind CSS` • *2024*  
+> **Web App** • `Next.js`, `TypeScript`, `Tailwind CSS`, `TMDB API`, `AniList`, `IPTV-org`, `hls.js` • *2024*  
 > [GitHub](https://github.com/ZaddyAI/Streamly) | [Live Platform](https://movies.gambhirpoudel.com.np/)
 
-- Ad-free movie and TV series streaming and discovery platform built with Next.js and TMDB API.
+- Ad-free static streaming dashboard for movies, TV series, anime and live TV channels — all in one place. Browse catalogues, discover new titles, and watch without interruptions. No account required.
+- Content spans movies (TMDB), TV shows, anime (AniList) and Live TV (iptv-org) with search, filters, My List, Continue Watching, episode tracking and a TV Guide.
+- 11 streaming providers with automatic availability checks; HD/SD badges derived from each stream's published metadata.
+- Cinematic dark UI with glass cards, ambient gradients, dedicated privacy and cookies pages, and a fully responsive full-bleed layout; static export hosted on any Apache/shared host.
 - Reached **1,000+ monthly visitors, 27 GitHub stars, and 8 forks** purely through organic community adoption.
-- Features instant multi-server streaming source switches, comprehensive metadata pages, and responsive dark-mode UI.
 
 ### 4. [TouchEase](https://github.com/ZaddyAI/TouchEasy) — Android Assistive Control Overlay
 > **Mobile App** • `Flutter`, `Dart`, `Kotlin`, `Android Accessibility Service`, `Platform Channels` • *2026*  

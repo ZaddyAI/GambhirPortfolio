@@ -176,7 +176,7 @@ export default async function ProjectDetailPage({ params }: Props) {
         <div className="shell relative pb-14 pt-24 sm:pt-28 md:pt-32 lg:pb-20 lg:pt-44">
           <Reveal from="left">
             <nav aria-label="Breadcrumb">
-              <ol className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.6875rem] font-semibold uppercase leading-[0.875rem] tracking-[0.12em]">
+              <ol className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[0.6875rem] font-semibold uppercase leading-[0.875rem] tracking-[0.12em]">
                 <li>
                   <Link
                     href="/#top"
@@ -205,7 +205,7 @@ export default async function ProjectDetailPage({ params }: Props) {
           </Reveal>
 
           <Reveal from="up" delay={70}>
-            <p className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3 text-[0.6875rem] font-semibold uppercase leading-[0.875rem] tracking-[0.12em] text-ice">
+            <p className="mt-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-3 text-[0.6875rem] font-semibold uppercase leading-[0.875rem] tracking-[0.12em] text-ice">
               <span className="text-[1.5rem] font-extrabold tracking-[0.06em] text-stark tabular-nums lg:text-[2.5rem] lg:leading-none">
                 {number}
               </span>
@@ -217,16 +217,16 @@ export default async function ProjectDetailPage({ params }: Props) {
               <span className="text-muted">{project.madeAt}</span>
             </p>
 
-            <h1 className="t-display mt-6 max-w-[16ch] text-stark">
+            <h1 className="t-display mt-6 mx-auto max-w-[16ch] text-center text-stark">
               {project.title}
             </h1>
 
-            <p className="mt-6 max-w-[74ch] text-[1rem] leading-[26px] text-soft lg:text-[1.1875rem] lg:leading-[30px]">
+            <p className="mx-auto mt-6 max-w-[74ch] text-center text-[1rem] leading-[26px] text-soft lg:text-[1.1875rem] lg:leading-[30px]">
               {project.description}
             </p>
 
             {links.length > 0 ? (
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-8 flex flex-wrap justify-center gap-3">
                 {links.map((link, linkIndex) => (
                   <a
                     key={link.href}

@@ -216,7 +216,7 @@ export default async function BlogPostPage({ params }: Props) {
         <div className="shell relative pb-14 pt-32 lg:pb-20 lg:pt-44">
           <Reveal from="left">
             <nav aria-label="Breadcrumb">
-              <ol className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.6875rem] font-semibold uppercase leading-[0.875rem] tracking-[0.12em]">
+              <ol className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[0.6875rem] font-semibold uppercase leading-[0.875rem] tracking-[0.12em]">
                 <li>
                   <Link
                     href="/#top"
@@ -245,7 +245,7 @@ export default async function BlogPostPage({ params }: Props) {
           </Reveal>
 
           <Reveal from="up" delay={70}>
-            <p className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3 text-[0.6875rem] font-semibold uppercase leading-[0.875rem] tracking-[0.12em] text-ice">
+            <p className="mt-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-3 text-[0.6875rem] font-semibold uppercase leading-[0.875rem] tracking-[0.12em] text-ice">
               <span>{post.category}</span>
               <span aria-hidden="true" className="h-px w-6 bg-line-strong" />
               <span className="text-muted tabular-nums">
@@ -265,18 +265,18 @@ export default async function BlogPostPage({ params }: Props) {
               </span>
             </p>
 
-            <h1 className="t-display mt-6 max-w-[24ch] text-stark">
+            <h1 className="t-display mt-6 mx-auto max-w-[24ch] text-center text-stark">
               {post.title}
             </h1>
 
             {post.excerpt ? (
-              <p className="mt-6 max-w-[62ch] text-[1rem] leading-[26px] text-soft lg:text-[1.1875rem] lg:leading-[30px]">
+              <p className="mx-auto mt-6 max-w-[62ch] text-center text-[1rem] leading-[26px] text-soft lg:text-[1.1875rem] lg:leading-[30px]">
                 {post.excerpt}
               </p>
             ) : null}
 
             {post.tags?.length ? (
-              <ul className="mt-6 flex flex-wrap gap-2">
+              <ul className="mt-6 flex flex-wrap justify-center gap-2">
                 {post.tags.map((tag) => (
                   <li key={tag} className="tag">
                     {tag}
