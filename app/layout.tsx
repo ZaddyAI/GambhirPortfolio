@@ -3,6 +3,7 @@ import { Barlow_Condensed, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/constants";
 import Splash from "@/components/ui/Splash";
+import DebugGuard from "@/components/ui/DebugGuard";
 import { ToastProvider } from "@/components/ui/Toast";
 
 const geistSans = Geist({
@@ -105,6 +106,7 @@ export default function RootLayout({
       </head>
       <body>
         <ToastProvider>
+          <DebugGuard />
           {/* Opening plate — plays once, when the site itself is opened. */}
           <Splash />
           {children}
