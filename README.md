@@ -92,9 +92,9 @@ Cloud & Ops  │ Firebase Cloud Messaging (FCM), eSewa SDK, Git, GitHub Actions,
 - Ships with a fully themeable, type-safe React `NepaliDatePicker` component with keyboard navigation, dual AD/BS auto-detection, and an object-oriented `NepaliDate` class mirroring the native `Date` API.
 - Averages **4–6 downloads per week** from developers building Nepali-language web applications.
 
-### 3. [Streamly](https://movies.gambhirpoudel.com.np/) — Ad-Free Media Discovery Platform
+### 3. [Streamly](https://streamly.iceiy.com/) — Ad-Free Media Discovery Platform
 > **Web App** • `Next.js`, `TypeScript`, `Tailwind CSS`, `TMDB API`, `AniList`, `IPTV-org`, `hls.js` • *2024*  
-> [GitHub](https://github.com/ZaddyAI/Streamly) | [Live Platform](https://movies.gambhirpoudel.com.np/)
+> [GitHub](https://github.com/ZaddyAI/Streamly) | [Live Platform](https://streamly.iceiy.com/)
 
 - Ad-free static streaming dashboard for movies, TV series, anime and live TV channels — all in one place. Browse catalogues, discover new titles, and watch without interruptions. No account required.
 - Content spans movies (TMDB), TV shows, anime (AniList) and Live TV (iptv-org) with search, filters, My List, Continue Watching, episode tracking and a TV Guide.
