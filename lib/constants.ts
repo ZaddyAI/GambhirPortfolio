@@ -250,7 +250,7 @@ export const projects: Project[] = [
     category: "Web App",
     featured: true,
     githubLink: "https://github.com/ZaddyAI/Streamly",
-    externalLink: "https://streamly.xo.je/",
+    externalLink: "https://streamly.iceiy.com/",
     tools: ["Next.js", "TypeScript", "Tailwind CSS", "TMDB API", "AniList", "IPTV-org", "hls.js"],
     year: 2024,
     madeAt: "Personal Project",
